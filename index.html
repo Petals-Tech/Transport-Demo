@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TransHaul 720 Solutions Limited | Mobility & 3PL Logistics</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- TW Elements CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tw-elements/css/tw-elements.min.css" />
+  <!-- Latest HTMX 2.0 -->
+  <script src="https://unpkg.com/htmx.org@2.0.4" integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+" crossorigin="anonymous"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-blue-950 text-white shadow-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <button type="button" onclick="navigatePage('home')" class="flex flex-col text-left">
+        <span class="text-xl font-extrabold tracking-tight text-amber-400">TransHaul 720 Solutions Limited</span>
+        <span class="text-xs text-slate-300">Move Smarter. Travel Better. &bull; Your Trusted Mobility Partner</span>
+      </button>
+
+      <!-- Desktop & Mobile Page Switcher Navigation -->
+      <nav class="flex flex-wrap items-center gap-4 text-xs font-semibold sm:gap-6 sm:text-sm" aria-label="Main Navigation">
+        <button type="button"
+                id="nav-home"
+                onclick="navigatePage('home')"
+                class="nav-link border-b-2 border-amber-400 pb-1 text-amber-400 transition">
+          Home
+        </button>
+        <button type="button"
+                id="nav-gallery"
+                onclick="navigatePage('gallery')"
+                class="nav-link border-b-2 border-transparent pb-1 text-white transition hover:text-amber-400">
+          Gallery
+        </button>
+        <button type="button"
+                id="nav-management"
+                onclick="navigatePage('management')"
+                class="nav-link border-b-2 border-transparent pb-1 text-white transition hover:text-amber-400">
+          Management
+        </button>
+        <button type="button"
+                id="nav-contact"
+                onclick="navigatePage('contact')"
+                class="nav-link border-b-2 border-transparent pb-1 text-white transition hover:text-amber-400">
+          Contact Us
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button"
+                onclick="navigatePage('home', 'booking'); switchBookingTab('ride')"
+                data-twe-ripple-init
+                data-twe-ripple-color="light"
+                class="rounded-lg bg-amber-400 px-4 py-2 text-xs font-bold text-blue-950 shadow transition hover:bg-amber-300 sm:text-sm">
+          Book Now
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 1: HOME VIEW                                                     -->
+  <!-- ===================================================================== -->
+  <main id="page-home" class="page-view">
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 py-16 text-white">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div>
+          <span class="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-300">
+            Lagos Mobility &amp; 3PL Logistics
+          </span>
+          <h1 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">
+            Move Smarter. <span class="text-amber-400">Travel Better.</span>
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-slate-200">
+            Premium Ride... Anytime, Anywhere! From executive car hire across Lagos and beyond to technology-driven third-party logistics (3PL) freight movement powered by our 720&deg; operational philosophy.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button type="button"
+                    onclick="navigatePage('home', 'booking'); switchBookingTab('ride')"
+                    data-twe-ripple-init
+                    data-twe-ripple-color="light"
+                    class="rounded-lg bg-amber-400 px-5 py-3 text-sm font-bold text-blue-950 transition hover:bg-amber-300">
+              Book a Ride
+            </button>
+            <button type="button"
+                    onclick="navigatePage('home', 'booking'); switchBookingTab('haulage')"
+                    data-twe-ripple-init
+                    data-twe-ripple-color="light"
+                    class="rounded-lg border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20">
+              Book for Haulage
+            </button>
+          </div>
+          <div class="mt-8 grid grid-cols-2 gap-3 border-t border-white/10 pt-6 text-xs text-slate-200 sm:grid-cols-4">
+            <span>&#10003; Safe &amp; Reliable</span>
+            <span>&#10003; Comfortable Ride</span>
+            <span>&#10003; Professional Service</span>
+            <span>&#10003; Competitive Rates</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur">
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-400">Car Hire Service Fleet</p>
+          <h2 class="mt-1 text-2xl font-bold text-white">Your Trusted Mobility Partner</h2>
+          <ul class="mt-4 space-y-3 text-sm text-slate-200">
+            <li class="flex items-center justify-between border-b border-white/10 pb-2">
+              <span class="font-semibold text-white">Toyota Sienna 2005 LE</span>
+              <span class="text-slate-300">Spacious Family, Event &amp; Airport Hire</span>
+            </li>
+            <li class="flex items-center justify-between border-b border-white/10 pb-2">
+              <span class="font-semibold text-white">Toyota Camry Muscle 2008</span>
+              <span class="text-slate-300">Executive &amp; Corporate Rides</span>
+            </li>
+            <li class="pt-1 font-medium text-amber-300">
+              &#10003; All Vehicles Feature: Android Screen &amp; Factory-Fitted AC
+            </li>
+          </ul>
+          <div class="mt-6 rounded-xl bg-blue-950/70 p-4 text-xs text-slate-300">
+            <p class="font-semibold text-white">Direct Booking &amp; WhatsApp Lines</p>
+            <p class="mt-1 text-sm font-bold text-amber-400">07062477309 &nbsp;|&nbsp; 08060405163</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Company Profile, Core Values & Operational Metrics -->
+    <section id="profile" class="bg-white py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-800">Company Profile</span>
+            <h2 class="mt-2 text-3xl font-bold text-blue-950">TransHaul 720 Solutions Limited</h2>
+            <p class="mt-4 leading-relaxed text-slate-600">
+              TransHaul 720 Solutions is a technology-driven third-party logistics (3PL) provider headquartered in Lagos. We specialize in delivering efficient end-to-end freight movement through digital visibility tools, route optimization, and turnaround time performance modeling. Our 720&deg; operational philosophy ensures continuous improvement, speed, and reliability.
+            </p>
+            <p class="mt-4 leading-relaxed text-slate-600">
+              Complementing our 3PL freight capabilities, our Car Hire division delivers safe, reliable, and comfortable passenger mobility across Lagos and intercity corridors with competitive rates and professional service.
+            </p>
+            <div class="mt-6">
+              <button type="button"
+                      onclick="navigatePage('management')"
+                      class="inline-flex items-center gap-2 text-sm font-bold text-blue-900 transition hover:text-amber-600">
+                Meet Our Management Team &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 lg:col-span-5">
+            <h3 class="text-xl font-bold text-blue-950">Core Values</h3>
+            <ul class="mt-4 space-y-3 text-sm font-medium text-slate-700">
+              <li class="flex items-center gap-3">
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span>
+                Transparency &amp; Accountability
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span>
+                Operational Efficiency
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span>
+                Continuous Improvement
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span>
+                Technology-Driven Execution
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span>
+                Safety &amp; Compliance
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Operational Metrics / Track Record -->
+        <div class="mt-12 rounded-2xl bg-blue-950 p-8 text-white shadow-lg">
+          <div class="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Operational Impact</span>
+              <h3 class="text-xl font-bold text-white">720&deg; Performance Milestones</h3>
+            </div>
+            <span class="text-xs text-slate-300">Verified Mobility &amp; 3PL Freight Execution</span>
+          </div>
+          <div class="grid grid-cols-2 gap-6 border-t border-white/10 pt-6 lg:grid-cols-4">
+            <div class="rounded-xl bg-white/5 p-4">
+              <p class="text-3xl font-extrabold text-amber-400">4,850+</p>
+              <p class="mt-1 text-sm font-semibold text-white">Rides Serviced</p>
+              <p class="mt-0.5 text-xs text-slate-300">Airport, corporate &amp; intercity trips</p>
+            </div>
+            <div class="rounded-xl bg-white/5 p-4">
+              <p class="text-3xl font-extrabold text-amber-400">1,920+</p>
+              <p class="mt-1 text-sm font-semibold text-white">Haulage Trips Serviced</p>
+              <p class="mt-0.5 text-xs text-slate-300">Full-truckload &amp; regional cargo</p>
+            </div>
+            <div class="rounded-xl bg-white/5 p-4">
+              <p class="text-3xl font-extrabold text-amber-400">98.4%</p>
+              <p class="mt-1 text-sm font-semibold text-white">On-Time Turnaround</p>
+              <p class="mt-0.5 text-xs text-slate-300">Route &amp; fuel optimized dispatch</p>
+            </div>
+            <div class="rounded-xl bg-white/5 p-4">
+              <p class="text-3xl font-extrabold text-amber-400">320+</p>
+              <p class="mt-1 text-sm font-semibold text-white">Corporate &amp; 3PL Clients</p>
+              <p class="mt-0.5 text-xs text-slate-300">Across Lagos &amp; Nigerian corridors</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Rendered -->
+    <section id="services" class="bg-slate-100 py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-800">What We Do</span>
+          <h2 class="mt-2 text-3xl font-bold text-blue-950">Services Rendered</h2>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <!-- Car Hire Card -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+            <span class="rounded bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900">CAR HIRE SERVICE</span>
+            <h3 class="mt-3 text-2xl font-bold text-blue-950">Passenger Mobility &amp; Executive Hire</h3>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
+              <li>&#10003; Airport Pickups &amp; Drop-offs</li>
+              <li>&#10003; Corporate &amp; Executive Transportation</li>
+              <li>&#10003; Wedding, Family &amp; Event Transportation</li>
+              <li>&#10003; Intercity Trips &amp; Private Hire</li>
+            </ul>
+            <div class="mt-6 rounded-xl bg-slate-50 p-4 text-xs text-slate-600">
+              <p class="font-semibold text-blue-950">Featured Fleet: Toyota Sienna 2005 LE &amp; Toyota Camry Muscle 2008</p>
+              <p class="mt-1">Equipped with Android Screen &amp; Factory-Fitted AC.</p>
+            </div>
+          </div>
+
+          <!-- Haulage & 3PL Card -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+            <span class="rounded bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-900">3PL &amp; HAULAGE</span>
+            <h3 class="mt-3 text-2xl font-bold text-blue-950">Service Offerings</h3>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
+              <li>&#10003; Full-Truckload Cargo Movement</li>
+              <li>&#10003; Regional &amp; Urban Freight Distribution</li>
+              <li>&#10003; Driver &amp; Fleet Performance Analytics</li>
+              <li>&#10003; Route &amp; Fuel Optimization</li>
+              <li>&#10003; Real-Time Shipment Tracking</li>
+            </ul>
+            <div class="mt-6 rounded-xl bg-slate-50 p-4 text-xs text-slate-600">
+              <p class="font-semibold text-blue-950">720&deg; Operational Philosophy</p>
+              <p class="mt-1">Digital visibility tools, route optimization, and turnaround time performance modeling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Book a Ride & Book for Haulage (Interactive Tabs + HTMX) -->
+    <section id="booking" class="bg-white py-16">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-800">Reservations &amp; Dispatch</span>
+          <h2 class="mt-2 text-3xl font-bold text-blue-950">Book a Ride or Book for Haulage</h2>
+          <p class="mt-2 text-sm text-slate-600">Click either tab below to switch between Car Hire and 3PL Haulage booking forms.</p>
+        </div>
+
+        <!-- Clickable Tab Buttons -->
+        <div class="mt-8 mb-6 flex border-b border-slate-200" role="tablist">
+          <button type="button"
+                  id="tab-btn-ride"
+                  onclick="switchBookingTab('ride')"
+                  role="tab"
+                  aria-selected="true"
+                  class="flex-1 border-b-2 border-blue-900 px-6 py-3.5 text-center text-sm font-bold uppercase text-blue-950 transition hover:bg-slate-50">
+            Book a Ride
+          </button>
+          <button type="button"
+                  id="tab-btn-haulage"
+                  onclick="switchBookingTab('haulage')"
+                  role="tab"
+                  aria-selected="false"
+                  class="flex-1 border-b-2 border-transparent px-6 py-3.5 text-center text-sm font-bold uppercase text-slate-500 transition hover:bg-slate-50 hover:text-blue-950">
+            Book for Haulage
+          </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div>
+          <!-- Book a Ride Form -->
+          <div id="pane-ride" role="tabpanel">
+            <form hx-post="/api/book-ride/"
+                  hx-target="#ride-feedback"
+                  hx-swap="innerHTML"
+                  class="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+              <div id="ride-feedback"></div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Full Name</label>
+                  <input type="text" name="full_name" required placeholder="Your full name"
+                         class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Phone / WhatsApp</label>
+                  <input type="tel" name="phone" required placeholder="07062477309"
+                         class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Email Address</label>
+                  <input type="email" name="email" required placeholder="you@example.com"
+                         class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Service Category</label>
+                  <select name="service" class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none">
+                    <option value="airport">Airport Pickups &amp; Drop-offs</option>
+                    <option value="corporate">Corporate &amp; Executive Transportation</option>
+                    <option value="event">Wedding, Family &amp; Event Transportation</option>
+                    <option value="intercity">Intercity Trips &amp; Private Hire</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Preferred Vehicle</label>
+                  <select name="vehicle" class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none">
+                    <option value="sienna_2005">Toyota Sienna 2005 LE (Android Screen &amp; Factory-Fitted AC)</option>
+                    <option value="camry_2008">Toyota Camry Muscle 2008 (Android Screen &amp; Factory-Fitted AC)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Pickup Location</label>
+                  <input type="text" name="pickup" required placeholder="e.g. MMIA Lagos / Lekki"
+                         class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Drop-off Location</label>
+                  <input type="text" name="dropoff" required placeholder="e.g. Victoria Island"
+                         class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Pickup Date &amp; Time</label>
+                  <input type="datetime-local" name="pickup_datetime" required
+                         class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none" />
+                </div>
+              </div>
+
+              <button type="submit"
+                      data-twe-ripple-init
+                      data-twe-ripple-color="light"
+                      class="w-full rounded-lg bg-blue-950 py-3 text-sm font-bold text-white transition hover:bg-blue-900">
+                Confirm Ride Booking
+              </button>
+            </form>
+          </div>
+
+          <!-- Book for Haulage Form -->
+          <div id="pane-haulage" role="tabpanel" class="hidden">
+            <form hx-post="/api/book-haulage/"
+                  hx-target="#haulage-feedback"
+                  hx-swap="innerHTML"
+                  class="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+              <div id="haulage-feedback"></div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Contact Person</label>
+                  <input type="text" name="contact_name" required placeholder="Full name"
+                         class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Company / Organization</label>
+                  <input type="text" name="company_name" placeholder="Business name (optional)"
+                         class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Phone / WhatsApp</label>
+                  <input type="tel" name="phone" required placeholder="08060405163"
+                         class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Email Address</label>
+                  <input type="email" name="email" required placeholder="logistics@company.com"
+                         class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Haulage Service</label>
+                  <select name="haulage_service" class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none">
+                    <option value="ftl">Full-Truckload Cargo Movement</option>
+                    <option value="regional">Regional &amp; Urban Freight Distribution</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Cargo Type / Weight</label>
+                  <input type="text" name="cargo_details" required placeholder="e.g. Palletized goods, 10 Tons"
+                         class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Dispatch Date</label>
+                  <input type="date" name="dispatch_date" required
+                         class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Origin Location</label>
+                  <input type="text" name="origin" required placeholder="e.g. Apapa / Ikeja, Lagos"
+                         class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-700">Destination Location</label>
+                  <input type="text" name="destination" required placeholder="Delivery city / hub"
+                         class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none" />
+                </div>
+              </div>
+
+              <button type="submit"
+                      data-twe-ripple-init
+                      data-twe-ripple-color="light"
+                      class="w-full rounded-lg bg-amber-400 py-3 text-sm font-bold text-blue-950 transition hover:bg-amber-300">
+                Submit Haulage Request
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Preview Section (Few Highlights on Home + Button to Gallery View) -->
+    <section class="bg-slate-100 py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-800">Fleet &amp; Operations</span>
+            <h2 class="mt-2 text-3xl font-bold text-blue-950">Gallery Highlights</h2>
+            <p class="mt-1 text-sm text-slate-600">A glimpse of our executive car hire vehicles and 3PL haulage operations.</p>
+          </div>
+          <button type="button"
+                  onclick="navigatePage('gallery')"
+                  data-twe-ripple-init
+                  data-twe-ripple-color="light"
+                  class="rounded-lg bg-blue-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-900">
+            View Full Gallery &rarr;
+          </button>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80"
+                 alt="Toyota Camry Muscle 2008"
+                 class="h-56 w-full object-cover" />
+            <figcaption class="p-4">
+              <p class="font-bold text-blue-950">Toyota Camry Muscle 2008 &amp; Executive Fleet</p>
+              <p class="text-xs text-slate-600">Corporate &amp; executive transportation with Android Screen &amp; Factory AC</p>
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80"
+                 alt="Toyota Sienna 2005 LE"
+                 class="h-56 w-full object-cover" />
+            <figcaption class="p-4">
+              <p class="font-bold text-blue-950">Toyota Sienna 2005 LE</p>
+              <p class="text-xs text-slate-600">Airport pickups, wedding, family &amp; intercity group trips</p>
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80"
+                 alt="Full-Truckload Cargo Movement"
+                 class="h-56 w-full object-cover" />
+            <figcaption class="p-4">
+              <p class="font-bold text-blue-950">Full-Truckload Cargo &amp; 3PL Haulage</p>
+              <p class="text-xs text-slate-600">End-to-end freight movement &amp; real-time shipment tracking</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call-to-Action Banner for Management & Contact Views -->
+    <section class="bg-white py-14">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Leadership</span>
+            <h3 class="mt-1 text-2xl font-bold text-blue-950">Face of the Company</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Meet our CEO, Operational Manager, Financial Manager, People &amp; Culture Manager, CTO, and Fleet Manager driving TransHaul 720.
+            </p>
+          </div>
+          <div class="mt-6">
+            <button type="button"
+                    onclick="navigatePage('management')"
+                    class="inline-block rounded-lg bg-blue-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-900">
+              Meet Management &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">24/7 Dispatch Desk</span>
+            <h3 class="mt-1 text-2xl font-bold text-blue-950">Need a Custom Quote or Contract?</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Open our Contact page or call/WhatsApp our Lagos headquarters directly on <strong>07062477309</strong> or <strong>08060405163</strong>.
+            </p>
+          </div>
+          <div class="mt-6">
+            <button type="button"
+                    onclick="navigatePage('contact')"
+                    class="inline-block rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-bold text-blue-950 transition hover:bg-amber-300">
+              Go to Contact Page &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 2: GALLERY VIEW                                                  -->
+  <!-- ===================================================================== -->
+  <section id="page-gallery" class="page-view hidden">
+    <div class="bg-blue-950 py-14 text-white">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Visual Showcase</span>
+        <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">Complete Fleet &amp; 3PL Operations Gallery</h1>
+        <p class="mt-3 max-w-2xl text-sm text-slate-300">
+          Explore our executive car hire vehicles, interior comfort amenities, full-truckload cargo operations, and digital logistics monitoring.
+        </p>
+      </div>
+    </div>
+
+    <div class="py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80" alt="Toyota Camry Muscle 2008" class="h-60 w-full object-cover" />
+            <figcaption class="p-4">
+              <span class="text-xs font-bold text-amber-700">CAR HIRE</span>
+              <h3 class="mt-1 font-bold text-blue-950">Toyota Camry Muscle 2008</h3>
+              <p class="text-xs text-slate-600">Corporate &amp; executive transportation across Lagos.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80" alt="Toyota Sienna 2005 LE" class="h-60 w-full object-cover" />
+            <figcaption class="p-4">
+              <span class="text-xs font-bold text-amber-700">CAR HIRE</span>
+              <h3 class="mt-1 font-bold text-blue-950">Toyota Sienna 2005 LE</h3>
+              <p class="text-xs text-slate-600">Airport pickups, wedding, family &amp; event transportation.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Android Screen & Factory-Fitted AC" class="h-60 w-full object-cover" />
+            <figcaption class="p-4">
+              <span class="text-xs font-bold text-amber-700">COMFORT &amp; TECH</span>
+              <h3 class="mt-1 font-bold text-blue-950">Android Screen &amp; Factory-Fitted AC</h3>
+              <p class="text-xs text-slate-600">Standard across all TransHaul 720 car hire vehicles.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80" alt="Full-Truckload Cargo Movement" class="h-60 w-full object-cover" />
+            <figcaption class="p-4">
+              <span class="text-xs font-bold text-blue-800">3PL HAULAGE</span>
+              <h3 class="mt-1 font-bold text-blue-950">Full-Truckload Cargo Movement</h3>
+              <p class="text-xs text-slate-600">Dedicated long-haul and inter-state freight movement.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Regional & Urban Freight Distribution" class="h-60 w-full object-cover" />
+            <figcaption class="p-4">
+              <span class="text-xs font-bold text-blue-800">3PL HAULAGE</span>
+              <h3 class="mt-1 font-bold text-blue-950">Regional &amp; Urban Freight Distribution</h3>
+              <p class="text-xs text-slate-600">Warehouse-to-retail distribution in Lagos and regional hubs.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="Driver & Fleet Performance Analytics" class="h-60 w-full object-cover" />
+            <figcaption class="p-4">
+              <span class="text-xs font-bold text-blue-800">DIGITAL VISIBILITY</span>
+              <h3 class="mt-1 font-bold text-blue-950">Real-Time Shipment Tracking &amp; Analytics</h3>
+              <p class="text-xs text-slate-600">Route optimization and turnaround time performance modeling.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80" alt="Intercity Trips & Private Hire" class="h-60 w-full object-cover" />
+            <figcaption class="p-4">
+              <span class="text-xs font-bold text-amber-700">CAR HIRE</span>
+              <h3 class="mt-1 font-bold text-blue-950">Intercity Trips &amp; Private Hire</h3>
+              <p class="text-xs text-slate-600">Safe, reliable, and comfortable highway travel.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=80" alt="Route & Fuel Optimization" class="h-60 w-full object-cover" />
+            <figcaption class="p-4">
+              <span class="text-xs font-bold text-blue-800">3PL HAULAGE</span>
+              <h3 class="mt-1 font-bold text-blue-950">Route &amp; Fuel Optimization</h3>
+              <p class="text-xs text-slate-600">Cost-effective corridor planning for commercial freight.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80" alt="Airport Pickups & Drop-offs" class="h-60 w-full object-cover" />
+            <figcaption class="p-4">
+              <span class="text-xs font-bold text-amber-700">CAR HIRE</span>
+              <h3 class="mt-1 font-bold text-blue-950">Airport Pickups &amp; Drop-offs</h3>
+              <p class="text-xs text-slate-600">Punctual terminal transfers in Lagos.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 3: MANAGEMENT VIEW (FACE OF THE COMPANY)                         -->
+  <!-- ===================================================================== -->
+  <section id="page-management" class="page-view hidden">
+    <div class="bg-blue-950 py-14 text-white">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Face of the Company</span>
+        <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">Executive Management Team</h1>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
+          Meet the leadership team guiding TransHaul 720 Solutions Limited’s 720&deg; operational philosophy across Lagos mobility and 3PL freight logistics.
+        </p>
+      </div>
+    </div>
+
+    <div class="py-16">
+      <div class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
+
+        <!-- 1. CEO -->
+        <article class="grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-12">
+          <div class="md:col-span-4">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80"
+                 alt="Chief Executive Officer"
+                 class="h-72 w-full object-cover object-top md:h-full" />
+          </div>
+          <div class="flex flex-col justify-center p-6 sm:p-8 md:col-span-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Chief Executive Officer (CEO)</span>
+            <h2 class="mt-1 text-2xl font-bold text-blue-950">[CEO Full Name]</h2>
+            <blockquote class="mt-4 border-l-4 border-amber-400 pl-4 italic leading-relaxed text-slate-600">
+              &ldquo;At TransHaul 720 Solutions, we built our 720&deg; operational philosophy on a simple promise: whether we are transporting an executive across Lagos or moving full-truckload cargo nationwide, every journey must reflect transparency, speed, and uncompromising reliability.&rdquo;
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- 2. Operational Manager -->
+        <article class="grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-12">
+          <div class="md:col-span-4">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+                 alt="Operational Manager"
+                 class="h-72 w-full object-cover object-top md:h-full" />
+          </div>
+          <div class="flex flex-col justify-center p-6 sm:p-8 md:col-span-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Operational Manager</span>
+            <h2 class="mt-1 text-2xl font-bold text-blue-950">[Operational Manager Full Name]</h2>
+            <blockquote class="mt-4 border-l-4 border-amber-400 pl-4 italic leading-relaxed text-slate-600">
+              &ldquo;Operational efficiency is the backbone of our 3PL and car hire divisions. Through turnaround time modeling and disciplined dispatch coordination, we ensure zero bottlenecks from airport pickups to regional freight distribution.&rdquo;
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- 3. Financial Manager -->
+        <article class="grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-12">
+          <div class="md:col-span-4">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80"
+                 alt="Financial Manager"
+                 class="h-72 w-full object-cover object-top md:h-full" />
+          </div>
+          <div class="flex flex-col justify-center p-6 sm:p-8 md:col-span-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Financial Manager</span>
+            <h2 class="mt-1 text-2xl font-bold text-blue-950">[Financial Manager Full Name]</h2>
+            <blockquote class="mt-4 border-l-4 border-amber-400 pl-4 italic leading-relaxed text-slate-600">
+              &ldquo;Financial transparency and accountability allow us to offer highly competitive rates without compromising service quality. We structure sustainable, value-driven pricing for individual riders, event clients, and enterprise logistics partners.&rdquo;
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- 4. People and Culture Manager -->
+        <article class="grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-12">
+          <div class="md:col-span-4">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80"
+                 alt="People and Culture Manager"
+                 class="h-72 w-full object-cover object-top md:h-full" />
+          </div>
+          <div class="flex flex-col justify-center p-6 sm:p-8 md:col-span-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">People &amp; Culture Manager</span>
+            <h2 class="mt-1 text-2xl font-bold text-blue-950">[People &amp; Culture Manager Full Name]</h2>
+            <blockquote class="mt-4 border-l-4 border-amber-400 pl-4 italic leading-relaxed text-slate-600">
+              &ldquo;Great service starts with well-trained, courteous, and safety-conscious professionals. We invest continuously in driver certification, customer etiquette, and a culture of accountability across every touchpoint.&rdquo;
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- 5. CTO -->
+        <article class="grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-12">
+          <div class="md:col-span-4">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+                 alt="Chief Technology Officer"
+                 class="h-72 w-full object-cover object-top md:h-full" />
+          </div>
+          <div class="flex flex-col justify-center p-6 sm:p-8 md:col-span-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Chief Technology Officer (CTO)</span>
+            <h2 class="mt-1 text-2xl font-bold text-blue-950">[CTO Full Name]</h2>
+            <blockquote class="mt-4 border-l-4 border-amber-400 pl-4 italic leading-relaxed text-slate-600">
+              &ldquo;Technology-driven execution sets TransHaul 720 apart. From real-time shipment tracking and digital visibility dashboards to route and fuel optimization analytics, our systems give clients complete control and peace of mind.&rdquo;
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- 6. Fleet Manager -->
+        <article class="grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-12">
+          <div class="md:col-span-4">
+            <img src="https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&w=800&q=80"
+                 alt="Fleet Manager"
+                 class="h-72 w-full object-cover object-top md:h-full" />
+          </div>
+          <div class="flex flex-col justify-center p-6 sm:p-8 md:col-span-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Fleet Manager</span>
+            <h2 class="mt-1 text-2xl font-bold text-blue-950">[Fleet Manager Full Name]</h2>
+            <blockquote class="mt-4 border-l-4 border-amber-400 pl-4 italic leading-relaxed text-slate-600">
+              &ldquo;Safety and compliance are non-negotiable. Every vehicle in our fleet—from our Toyota Sienna 2005 LE and Toyota Camry Muscle 2008 with Android infotainment and factory-fitted AC to our heavy-duty cargo trucks—undergoes strict preventive maintenance.&rdquo;
+            </blockquote>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 4: CONTACT US VIEW                                               -->
+  <!-- ===================================================================== -->
+  <section id="page-contact" class="page-view hidden">
+    <div class="bg-blue-950 py-14 text-white">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">24/7 Dispatch &amp; Support</span>
+        <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">Contact TransHaul 720 Solutions Limited</h1>
+        <p class="mt-3 max-w-2xl text-sm text-slate-300">
+          Reach our Lagos headquarters for immediate car hire bookings, corporate retainers, or 3PL haulage quotes.
+        </p>
+      </div>
+    </div>
+
+    <div class="py-16">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-12 lg:px-8">
+        <div class="space-y-4 md:col-span-5">
+          <div class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 text-sm shadow-sm">
+            <h2 class="text-xl font-bold text-blue-950">Direct Channels</h2>
+            <p><strong class="text-blue-950">Company:</strong> TransHaul 720 Solutions Limited</p>
+            <p><strong class="text-blue-950">Headquarters:</strong> Lagos, Nigeria</p>
+            <p>
+              <strong class="text-blue-950">Phone / Call:</strong>
+              <a href="tel:07062477309" class="font-bold text-blue-800 underline">07062477309</a>
+            </p>
+            <p>
+              <strong class="text-blue-950">WhatsApp / Call:</strong>
+              <a href="https://wa.me/2348060405163" target="_blank" class="font-bold text-emerald-700 underline">08060405163</a>
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-blue-950 p-6 text-white">
+            <h3 class="font-bold text-amber-400">Quick Booking</h3>
+            <p class="mt-1 text-xs text-slate-300">Ready to schedule a vehicle or cargo truck right now?</p>
+            <button type="button"
+                    onclick="navigatePage('home', 'booking')"
+                    class="mt-4 inline-block rounded-lg bg-amber-400 px-4 py-2.5 text-xs font-bold text-blue-950 hover:bg-amber-300">
+              Go to Booking Form &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div class="md:col-span-7">
+          <form hx-post="/api/contact/"
+                hx-target="#contact-feedback"
+                hx-swap="innerHTML"
+                class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <h2 class="text-xl font-bold text-blue-950">Send Us a Message</h2>
+            <div id="contact-feedback"></div>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-700">Your Name</label>
+                <input type="text" name="name" required placeholder="Full name"
+                       class="block w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-blue-800 focus:bg-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-700">Email Address</label>
+                <input type="email" name="email" required placeholder="you@example.com"
+                       class="block w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-blue-800 focus:bg-white focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-700">Phone / WhatsApp</label>
+                <input type="tel" name="phone" placeholder="07062477309"
+                       class="block w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-blue-800 focus:bg-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-700">Subject</label>
+                <input type="text" name="subject" required placeholder="Car Hire / 3PL Haulage Inquiry"
+                       class="block w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-blue-800 focus:bg-white focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-700">Message</label>
+              <textarea name="message" rows="5" required placeholder="Tell us about your trip or freight shipment..."
+                        class="block w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-blue-800 focus:bg-white focus:outline-none"></textarea>
+            </div>
+
+            <button type="submit"
+                    data-twe-ripple-init
+                    data-twe-ripple-color="light"
+                    class="rounded-lg bg-blue-950 px-6 py-3 text-sm font-bold text-white transition hover:bg-blue-900">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="bg-blue-950 py-10 text-slate-300">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:px-6 md:flex-row md:text-left lg:px-8">
+      <div>
+        <p class="text-lg font-bold text-white">TransHaul 720 Solutions Limited</p>
+        <p class="text-xs text-amber-400">Move Smarter. Travel Better. &bull; Your Trusted Mobility Partner</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-xs font-medium">
+        <button type="button" onclick="navigatePage('home')" class="hover:text-amber-400">Home</button>
+        <button type="button" onclick="navigatePage('gallery')" class="hover:text-amber-400">Gallery</button>
+        <button type="button" onclick="navigatePage('management')" class="hover:text-amber-400">Management</button>
+        <button type="button" onclick="navigatePage('contact')" class="hover:text-amber-400">Contact Us</button>
+      </div>
+      <div class="text-xs">
+        <p class="font-semibold text-white">Call / WhatsApp: 07062477309 | 08060405163</p>
+        <p class="mt-1 text-slate-400">Headquartered in Lagos &bull; &copy; 2026 TransHaul 720 Solutions Limited</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Unified Page & Booking Tab Navigation Script -->
+  <script>
+    function navigatePage(pageId, targetSectionId = null) {
+      // 1. Hide all page views
+      document.querySelectorAll('.page-view').forEach((view) => {
+        view.classList.add('hidden');
+      });
+
+      // 2. Show the selected page view
+      const activePage = document.getElementById('page-' + pageId);
+      if (activePage) {
+        activePage.classList.remove('hidden');
+      }
+
+      // 3. Update active state on navbar buttons
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        btn.classList.remove('border-amber-400', 'text-amber-400');
+        btn.classList.add('border-transparent', 'text-white');
+      });
+
+      const activeNavBtn = document.getElementById('nav-' + pageId);
+      if (activeNavBtn) {
+        activeNavBtn.classList.add('border-amber-400', 'text-amber-400');
+        activeNavBtn.classList.remove('border-transparent', 'text-white');
+      }
+
+      // 4. Scroll smoothly to a specific section or top of page
+      if (targetSectionId) {
+        const targetEl = document.getElementById(targetSectionId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchBookingTab(tab) {
+      const ridePane = document.getElementById('pane-ride');
+      const haulagePane = document.getElementById('pane-haulage');
+      const rideBtn = document.getElementById('tab-btn-ride');
+      const haulageBtn = document.getElementById('tab-btn-haulage');
+
+      if (tab === 'haulage') {
+        ridePane.classList.add('hidden');
+        haulagePane.classList.remove('hidden');
+
+        haulageBtn.classList.add('border-blue-900', 'text-blue-950');
+        haulageBtn.classList.remove('border-transparent', 'text-slate-500');
+        haulageBtn.setAttribute('aria-selected', 'true');
+
+        rideBtn.classList.remove('border-blue-900', 'text-blue-950');
+        rideBtn.classList.add('border-transparent', 'text-slate-500');
+        rideBtn.setAttribute('aria-selected', 'false');
+      } else {
+        haulagePane.classList.add('hidden');
+        ridePane.classList.remove('hidden');
+
+        rideBtn.classList.add('border-blue-900', 'text-blue-950');
+        rideBtn.classList.remove('border-transparent', 'text-slate-500');
+        rideBtn.setAttribute('aria-selected', 'true');
+
+        haulageBtn.classList.remove('border-blue-900', 'text-blue-950');
+        haulageBtn.classList.add('border-transparent', 'text-slate-500');
+        haulageBtn.setAttribute('aria-selected', 'false');
+      }
+    }
+  </script>
+
+  <!-- TW Elements JS -->
+  <script src="https://cdn.jsdelivr.net/npm/tw-elements/js/tw-elements.umd.min.js"></script>
+</body>
+</html>
